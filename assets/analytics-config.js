@@ -1,0 +1,1 @@
+export const measurementId = 'G-NNL9PEZ7MG';

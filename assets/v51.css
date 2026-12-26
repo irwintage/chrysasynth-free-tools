@@ -1,0 +1,418 @@
+/* Audio workspaces */
+
+.panel51 {
+    display: grid;
+    gap: 15px;
+}
+
+.panel51 h2,
+.panel51 h3,
+.panel51 p {
+    margin: 0;
+}
+
+.panel51 .drop {
+    margin: 0;
+}
+
+.panel51 .drop strong {
+    overflow-wrap: anywhere;
+}
+
+.panel51 .drop.dragging {
+    border-color: var(--accent);
+    background: #253a32;
+}
+
+.panel51 canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: var(--art);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.panel51 .muted51 {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Transport and controls */
+
+.transport51,
+.actions51,
+.clip-actions51,
+.choice51,
+.clip-title51 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+.transport51 input {
+    flex: 1;
+    min-width: 100px;
+    accent-color: var(--accent);
+}
+
+.transport51 span {
+    font-size: 12px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.panel51 button:not(.primary),
+.panel51 select {
+    background: #172326;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 7px;
+    padding: 8px 12px;
+    font: inherit;
+}
+
+.panel51 button[aria-pressed=true] {
+    color: #102015;
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.panel51 button:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+}
+
+.panel51 button:not(:disabled):hover {
+    border-color: var(--accent);
+}
+
+/* Audio clips */
+
+.clip51 {
+    display: grid;
+    gap: 8px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 12px;
+    background: var(--art);
+}
+
+.clip-title51 {
+    justify-content: space-between;
+}
+
+.clip-title51 strong {
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+.clip-title51 small {
+    color: var(--muted);
+}
+
+.clips51 {
+    display: grid;
+    gap: 9px;
+}
+
+.slots51,
+.settings51 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Live effect settings */
+
+.live-setting {
+    display: grid;
+    gap: 8px;
+    padding: 11px;
+    background: var(--art);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.live-setting span {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.live-setting output {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.live-setting input[type=range] {
+    width: 100%;
+    accent-color: var(--accent);
+}
+
+.panel51 #status {
+    min-height: 1.5em;
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.panel51 audio {
+    width: 100%;
+}
+
+/* Guitar tuner */
+
+.tuner51 {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    background: var(--art);
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.note51 {
+    font-size: clamp(44px, 7vw, 72px);
+    line-height: 1;
+    color: var(--accent);
+    font-weight: 550;
+    letter-spacing: -.05em;
+}
+
+.tuner-meter51 {
+    width: min(100%, 560px);
+    position: relative;
+    height: 45px;
+    margin: 12px 0 0;
+    background: repeating-linear-gradient(
+        90deg,
+        transparent 0,
+        transparent calc(10% - 1px),
+        #536761 calc(10% - 1px),
+        #536761 10%
+    );
+    border-bottom: 1px solid #536761;
+}
+
+.tuner-meter51:before {
+    content: "";
+    position: absolute;
+    left: 45%;
+    width: 10%;
+    height: 100%;
+    background: #a9f27c23;
+    border-left: 1px solid #a9f27c66;
+    border-right: 1px solid #a9f27c66;
+}
+
+.needle51 {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #F1F5F6;
+    transform: translateX(-50%);
+    transition: left .08s linear;
+}
+
+.needle51.in-tune {
+    background: var(--accent);
+    box-shadow: 0 0 8px #a9f27c80;
+}
+
+.scale51 {
+    display: flex;
+    justify-content: space-between;
+    width: min(100%, 560px);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Voice recorder */
+
+.timer51 {
+    font-size: 36px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent);
+}
+
+.record-display51 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Audio crossfade */
+
+[data-tool=audio-crossfade] #timeline51 {
+    touch-action: pan-y;
+    cursor: crosshair;
+}
+
+/* Privacy settings - Glassmorphism */
+
+#privacy-dialog {
+    position: fixed;
+    inset: auto 24px 24px auto;
+    margin: 0;
+    width: 400px;
+    max-width: calc(100% - 48px);
+    max-height: calc(100dvh - 48px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 22px;
+    background: rgba(25, 40, 43, 0.94);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(169, 242, 124, 0.18);
+    border-radius: 20px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+    color: #F1F5F6;
+    z-index: 1000;
+}
+
+#privacy-dialog[open] {
+    animation: privacy-enter .25s ease-out;
+}
+
+@keyframes privacy-enter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#privacy-dialog h2 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    margin: 0 0 12px;
+}
+
+#privacy-dialog p {
+    color: #B5C5C6;
+    font-size: 13px;
+    line-height: 1.65;
+    margin: 0 0 18px;
+}
+
+#privacy-dialog .privacy-actions51 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#privacy-dialog button {
+    background: #22332E;
+    color: #C9F0B4;
+    border: 1px solid #536D60;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+}
+
+#privacy-dialog #analytics-accept,
+#privacy-dialog #analytics-reject {
+    flex: 1;
+    white-space: nowrap;
+}
+
+#privacy-dialog button:hover:not(:disabled) {
+    background: #30453A;
+    border-color: #A9F27C;
+}
+
+#privacy-dialog button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+#privacy-dialog form {
+    width: 100%;
+    margin: 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#privacy-dialog form button {
+    background: transparent;
+    border: none;
+    color: #A9BABB;
+    padding: 4px 0;
+}
+
+#privacy-dialog form button:hover {
+    color: #F1F5F6;
+    background: transparent;
+}
+
+#privacy-dialog #privacy-state {
+    font-size: 11px;
+    color: #91A6A7;
+    margin: 8px 0 0;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .slots51,
+    .settings51 {
+        grid-template-columns: 1fr;
+    }
+
+    .transport51 span {
+        width: 100%;
+        text-align: right;
+    }
+
+    .clip-title51 {
+        align-items: flex-start;
+    }
+
+    .panel51 .drop {
+        min-height: 85px;
+    }
+
+    .record-display51 {
+        flex-wrap: wrap;
+    }
+
+    .tuner51 {
+        padding: 16px;
+    }
+
+    .actions51 > * {
+        flex: 1;
+        white-space: nowrap;
+    }
+
+    #privacy-dialog {
+        inset: auto 12px 12px 12px;
+        width: auto;
+        max-width: none;
+        max-height: calc(100dvh - 24px);
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #privacy-dialog[open] {
+        animation: none;
+    }
+
+    #privacy-dialog button {
+        transition: none;
+    }
+}
