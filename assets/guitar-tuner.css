@@ -1,0 +1,46 @@
+/* Scoped to the Guitar Tuner. Other Free Tools remain unchanged. */
+.gt { --gt-accent:#a9f27c; --gt-line:#35464a; --gt-bg:#111c20; gap:18px }
+.gt-settings { display:grid;grid-template-columns:1fr 1fr;gap:12px }
+.gt-toolbar,.gt-modes,.gt-progress-head,.gt-input,.gt-reading {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gt-toolbar,.gt-progress-head {justify-content:space-between}
+.gt-progress-head strong {font-size:13px;font-weight:600}
+.gt progress {width:min(42%,200px);height:7px;accent-color:var(--gt-accent);border:0;border-radius:20px;overflow:hidden;background:var(--gt-line)}
+.gt progress::-webkit-progress-bar {background:var(--gt-line)}
+.gt progress::-webkit-progress-value {background:var(--gt-accent)}
+.gt progress::-moz-progress-bar {background:var(--gt-accent)}
+.gt-fretboard {display:grid;gap:3px;padding:8px;background:var(--gt-bg);border:1px solid var(--gt-line);border-radius:11px}
+.panel51.gt button.gt-string {display:grid;grid-template-columns:44px minmax(0,1fr) 68px 24px;align-items:center;gap:12px;min-height:44px;padding:6px 10px;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;border-radius:7px;cursor:pointer;min-width:0}
+.panel51.gt button.gt-string[aria-pressed=true] {border-color:#a9f27c85;color:var(--gt-accent);background:#a9f27c0b}
+.panel51.gt button.gt-string:hover {background:#a9f27c12;border-color:#a9f27c55}
+.gt-string-label {display:flex;align-items:baseline;gap:5px;font-weight:650;font-size:15px}
+.gt-string-label small {font-size:10px;font-weight:400;color:var(--muted)}
+.gt-wire {height:29px;display:flex;align-items:center;position:relative;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(12.5% - 1px),#3b4e5066 calc(12.5% - 1px),#3b4e5066 12.5%);border-right:2px solid #536761}
+.gt-wire::before {content:"";height:var(--wire);width:100%;border-radius:10px;background:#819396;box-shadow:0 1px 3px #0008}
+.gt-string[aria-pressed=true] .gt-wire::before {background:var(--gt-accent);box-shadow:0 0 7px #a9f27c4a}
+.gt-string.is-tuned .gt-wire::before {background:var(--gt-accent)}
+.gt .gt-string-hz {font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+.gt-check {display:grid;place-items:center;width:22px;height:22px;border:1px solid var(--gt-line);border-radius:50%;color:transparent}
+.gt-check svg {width:13px;height:13px}
+.gt-string.is-tuned .gt-check {background:var(--gt-accent);border-color:var(--gt-accent);color:#112015}
+.gt-display {display:grid;justify-items:center;gap:10px;padding:20px;background:var(--gt-bg);border:1px solid var(--gt-line);border-radius:12px}
+.gt-target {color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+.gt-reading {flex-direction:column;gap:3px}
+.gt-note {font-size:clamp(48px,8vw,76px);line-height:1;font-weight:550;letter-spacing:-.05em;color:var(--gt-accent)}
+.gt-reading strong {font-size:15px;font-variant-numeric:tabular-nums}
+.gt-meter {height:45px;width:min(100%,560px);position:relative;margin-top:8px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),#536761 calc(10% - 1px),#536761 10%);border-bottom:1px solid #536761}
+.gt-center {position:absolute;inset:0 45%;background:#a9f27c22;border-inline:1px solid #a9f27c66}
+.gt-needle {position:absolute;left:50%;top:0;bottom:0;width:3px;border-radius:2px;background:#f1f5f6;transform:translateX(-50%);transition:left .08s linear}
+.gt-needle.is-good {background:var(--gt-accent);box-shadow:0 0 9px #a9f27c80}
+.gt-needle.is-held {opacity:.45}
+.gt-scale {display:flex;justify-content:space-between;width:min(100%,560px);font-size:11px;color:var(--muted)}
+.gt-feedback {text-align:center;min-height:24px;font-size:14px;font-variant-numeric:tabular-nums}
+.gt-feedback.is-good {color:var(--gt-accent)}
+.gt-lock {width:100px;height:3px;border-radius:8px;background:var(--gt-line);overflow:hidden}
+.gt-lock div {height:100%;width:0;background:var(--gt-accent);transition:width .1s}
+.gt-input {font-size:12px;color:var(--muted);flex-wrap:nowrap}
+.gt-input meter {flex:1;min-width:50px;height:12px;accent-color:var(--gt-accent)}
+.gt-input output {min-width:78px;text-align:right;font-variant-numeric:tabular-nums}
+.gt-input meter::-webkit-meter-bar {background:#263638;border:0}
+.gt-input meter::-webkit-meter-optimum-value,.gt-input meter::-webkit-meter-suboptimum-value {background:#a9f27c}
+.gt :focus-visible {outline:2px solid var(--gt-accent);outline-offset:3px}
+@media(max-width:600px){.gt-settings{grid-template-columns:1fr}.gt-display{padding:15px}.panel51.gt button.gt-string{grid-template-columns:40px minmax(0,1fr) 53px 22px;gap:7px;padding:6px}.gt-string-hz{font-size:10px!important}.gt-toolbar{gap:10px}.gt-toolbar button{font-size:12px}.gt .actions51 .muted51{white-space:normal}}
