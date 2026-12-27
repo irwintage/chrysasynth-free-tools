@@ -12,7 +12,7 @@ export function merge(buffers,overlap=0,mode='linear',make=(n,l,s)=>new AudioBuf
 export function shape(x,drive,mode){const z=x*db(drive);return mode==='hard'?clamp(z,-1,1):mode==='saturation'?(2/Math.PI)*Math.atan(z):Math.tanh(z)}
 export function pitch(data,sr){ // YIN, decimated for guitar-range fundamentals
  const step=Math.max(1,Math.floor(sr/12000)),rate=sr/step,n=Math.floor(data.length/step),a=new Float32Array(n);let energy=0,mean=0;
- for(let i=0;i<n;i++){let sum=0;for(let j=0;j<step;j++)sum+=data[i*step+j];a[i]=sum/step;mean+=a[i]}mean/=n;for(let i=0;i<n;i++){a[i]-=mean;energy+=a[i]*a[i]}if(Math.sqrt(energy/n)<.004)return null;
+ for(let i=0;i<n;i++){let sum=0;for(let j=0;j<step;j++)sum+=data[i*step+j];a[i]=sum/step;mean+=a[i]}mean/=n;for(let i=0;i<n;i++){a[i]-=mean;energy+=a[i]*a[i]}if(Math.sqrt(energy/n)<.000316)return null;
  const max=Math.min(Math.floor(rate/55),Math.floor(n/2)-1),min=Math.max(2,Math.floor(rate/1000)),d=new Float32Array(max+1);let sum=0;d[0]=1;
  for(let t=1;t<=max;t++){let v=0;for(let j=0;j<n-max;j++){const x=a[j]-a[j+t];v+=x*x}sum+=v;d[t]=sum?v*t/sum:1}
  let t=min;while(t<max&&d[t]>.15)t++;if(t>=max)return null;while(t<max&&d[t+1]<d[t])t++;if(t===max)return null;const den=d[t-1]-2*d[t]+d[t+1],offset=den?.5*(d[t-1]-d[t+1])/den:0;return {hz:rate/(t+clamp(offset,-.5,.5)),confidence:1-d[t]}
