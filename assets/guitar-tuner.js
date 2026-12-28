@@ -99,17 +99,23 @@ function init(){
   const CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 3 3 7-7"/></svg>';
   function build(){
     ui.board.replaceChildren();
+    const wires=$('gt-wires');wires.replaceChildren();
+    const positions=[[125,197,144],[120,140,153],[115,83,162],[225,83,178],[220,140,187],[215,197,196]];
     for(let i=5;i>=0;i--){
+      const [x,y,end]=positions[i],left=i<3;
+      const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.id='gt-wire-'+i;g.setAttribute('class','gt-wire-group');
+      g.innerHTML=`<rect x="${left?x-29:x}" y="${y-4}" width="29" height="8" rx="3" fill="url(#gt-metal)"/><rect class="gt-peg" x="${left?x-37:x+24}" y="${y-13}" width="14" height="26" rx="5"/><path class="gt-wire-path" d="M${x} ${y} L${end} 240 V300" stroke-width="${[2.8,2.4,2,1.6,1.3,1][i]}"/><circle class="gt-post" cx="${x}" cy="${y}" r="10"/><circle cx="${x}" cy="${y}" r="4" fill="url(#gt-metal)"/>`;
+      wires.append(g);
       const btn=document.createElement('button');btn.type='button';btn.className='gt-string';btn.dataset.index=i;
-      btn.style.setProperty('--wire',[4.8,4,3.2,2.4,1.7,1.1][i]+'px');
-      btn.innerHTML='<span class="gt-string-label">'+noteName(state.notes[i])+'<small>'+ (6-i)+'</small></span><span class="gt-wire" aria-hidden="true"></span><span class="gt-string-hz">'+frequency(state.notes[i],state.ref).toFixed(2)+' Hz</span><span class="gt-check">'+CHECK+'</span>';
+      btn.style.left=(left?0:74)+'%';btn.style.top=(y/3)+'%';
+      btn.innerHTML='<span class="gt-string-label">'+noteName(state.notes[i])+'</span><span class="gt-string-hz">'+frequency(state.notes[i],state.ref).toFixed(2)+' Hz</span><span class="gt-check">'+CHECK+'</span>';
       btn.onclick=()=>{state.select(i);update();render(performance.now());msg('Selected '+noteName(state.notes[i])+'. Pluck this string.')};
       ui.board.append(btn);
     }
     update();
   }
   function update(){
-    for(const btn of ui.board.children){const i=Number(btn.dataset.index);btn.setAttribute('aria-pressed',String(i===state.index));btn.classList.toggle('is-tuned',state.done.has(i));btn.setAttribute('aria-label','String '+(6-i)+', '+noteName(state.notes[i])+(state.done.has(i)?', tuned':''))}
+    for(const btn of ui.board.children){const i=Number(btn.dataset.index);btn.setAttribute('aria-pressed',String(i===state.index));btn.classList.toggle('is-tuned',state.done.has(i));const wire=$('gt-wire-'+i);wire.classList.toggle('is-active',i===state.index);wire.classList.toggle('is-tuned',state.done.has(i));btn.setAttribute('aria-label','String '+(6-i)+', '+noteName(state.notes[i])+(state.done.has(i)?', tuned':''))}
     ui.target.textContent='Target: '+noteName(state.notes[state.index])+' · '+frequency(state.notes[state.index],state.ref).toFixed(2)+' Hz';
     ui.progress.value=state.done.size;ui.count.textContent=state.done.size+' / 6 strings tuned';
     $('gt-auto').setAttribute('aria-pressed',String(state.auto));$('gt-manual').setAttribute('aria-pressed',String(!state.auto));
@@ -172,6 +178,7 @@ function init(){
   $('gt-reset').onclick=()=>{state.reset();update();render(performance.now());msg('Tuning progress reset.')};
   $('gt-auto').onclick=()=>{state.auto=true;update();if(state.done.has(state.index)&&state.done.size<6){const next=[1,2,3,4,5,6].map(k=>(state.index+k)%6).find(i=>!state.done.has(i));state.select(next);update();render(performance.now())}};
   $('gt-manual').onclick=()=>{state.auto=false;state.advanceAt=null;update()};
+  $('gt-settings-toggle').onclick=()=>{const options=$('gt-options');options.hidden=!options.hidden;$('gt-settings-toggle').setAttribute('aria-expanded',String(!options.hidden))};
   ui.start.onclick=start;
   window.addEventListener('pagehide',stop);
   build();render(performance.now());
